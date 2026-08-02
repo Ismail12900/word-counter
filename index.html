@@ -5,7 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Word Counter — Count words, characters and reading time</title>
 <meta name="description" content="Free word counter. Paste your text to get live word, character, sentence and paragraph counts, reading time, keyword density and a sentence rhythm chart. Nothing leaves your browser.">
-<link rel="canonical" href="https://example.com/">
+<link rel="canonical" href="https://ismail12900.github.io/word-counter/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ismail12900.github.io/word-counter/">
+<meta property="og:title" content="Word Counter — Count words, characters and reading time">
+<meta property="og:description" content="Live word, character and sentence counts, reading time, keyword density and a sentence rhythm chart. Works offline.">
+<meta property="og:image" content="https://ismail12900.github.io/word-counter/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Word Counter",
+      "url": "https://ismail12900.github.io/word-counter/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free word counter with live character, sentence and paragraph counts, reading time, keyword density and a sentence rhythm chart. Runs entirely in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my text stored anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything is calculated in your browser with JavaScript. Nothing is sent to a server, so the page works offline once it has loaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are sentences counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sentence ends at a period, question mark, or exclamation point. Abbreviations can occasionally split a sentence in two, so treat the count as close rather than exact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work for other languages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Counts work for any language that separates words with spaces. Reading speeds and the filler word list are tuned for English."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#5B3DF5">
