@@ -1,9 +1,14 @@
 /* Word Counter — offline cache */
-const CACHE = 'wordcounter-v1';
+const CACHE = 'wordcounter-v2';
 
 const ASSETS = [
   './',
   './index.html',
+  './character-counter.html',
+  './reading-time-calculator.html',
+  './sentence-counter.html',
+  './styles.css',
+  './app.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

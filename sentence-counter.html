@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence Counter — Count sentences and check their length</title>
+<meta name="description" content="Count sentences and paragraphs, see your average sentence length, and spot the long ones with a rhythm chart. Free, private, and works in your browser.">
+<link rel="canonical" href="https://ismail12900.github.io/word-counter/sentence-counter.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ismail12900.github.io/word-counter/sentence-counter.html">
+<meta property="og:title" content="Sentence Counter — Count sentences and check their length">
+<meta property="og:description" content="Count sentences and paragraphs, see your average sentence length, and spot the long ones with a rhythm chart. Free, private, and works in your browser.">
+<meta property="og:image" content="https://ismail12900.github.io/word-counter/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="./favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Word Counter">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Sentence Counter",
+      "url": "https://ismail12900.github.io/word-counter/sentence-counter.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Count sentences and paragraphs, see your average sentence length, and spot the long ones with a rhythm chart. Free, private, and works in your browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is a sentence detected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By its ending punctuation: a period, question mark, or exclamation point. Abbreviations and decimals can occasionally create a false split, so the count is close rather than exact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good average sentence length?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Between 15 and 20 words suits most general audiences. What matters more is the mix, so let some sentences run short and others long."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is too long for a sentence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Past 25 words most readers start losing the thread. Such sentences are not wrong, but several in a row make a passage hard to follow."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="sitenav" aria-label="Tools">
+    <a href="./">Word counter</a>
+    <a href="./character-counter.html">Character counter</a>
+    <a href="./reading-time-calculator.html">Reading time</a>
+    <a href="./sentence-counter.html" aria-current="page">Sentence counter</a>
+  </nav>
+
+  <header class="masthead">
+    <p class="eyebrow">Length is a readability problem</p>
+    <h1>Count sentences.<br><em>Then fix the long ones.</em></h1>
+    <p class="lede">The count is the easy part. The chart below shows which sentences run long enough to lose a reader.</p>
+  </header>
+
+  <div class="install" id="installBar">
+    <p><strong>Install this tool</strong> — keep it on your home screen and use it without a connection.</p>
+    <button type="button" id="installBtn">Install</button>
+    <button type="button" class="ghost" id="installDismiss">Not now</button>
+  </div>
+
+  <main class="studio">
+    <section class="editor">
+      <div class="editor-bar">
+        <span class="editor-title">Your text</span>
+        <div class="tools">
+          <button type="button" id="paste">Paste</button>
+          <button type="button" id="copy">Copy</button>
+          <button type="button" id="clear">Clear</button>
+        </div>
+      </div>
+      <textarea id="input" placeholder="Start typing or paste your text here…" aria-label="Text to analyze" spellcheck="true"></textarea>
+    </section>
+
+    <aside class="rail">
+      <div class="panel">
+        <h2>Count</h2>
+        <p class="headline" id="sentences">0</p>
+        <p class="headline-label">Sentences</p>
+
+        <div class="grid">
+          <div class="cell"><b id="avgSentence">0</b><span>Avg per sentence</span></div>
+          <div class="cell"><b id="words">0</b><span>Words</span></div>
+          <div class="cell"><b id="paragraphs">0</b><span>Paragraphs</span></div>
+          <div class="cell"><b id="chars">0</b><span>Characters</span></div>
+        </div>
+
+        <div class="times">
+          <div><b id="read">0 min</b><span>Reading</span></div>
+          <div><b id="speak">0 min</b><span>Speaking</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Sentence rhythm</h2>
+        <div class="rhythm" id="rhythm" role="img" aria-label="Chart of sentence lengths"></div>
+        <div class="legend">
+          <span><i class="dot a"></i>Under 10 words</span>
+          <span><i class="dot b"></i>10–24</span>
+          <span><i class="dot c"></i>25+</span>
+        </div>
+        <p class="note" id="rhythmNote">Each bar is one sentence. Even bars mean a flat rhythm — mix short and long ones.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Top keywords</h2>
+        <ul class="kw" id="keywords"></ul>
+        <p class="empty" id="kwEmpty">Add some text to see which words you lean on.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="prose">
+    <h2>What a good average looks like</h2>
+    <p>Plain English guidance puts the target around 15 to 20 words per sentence for general audiences. Journalism runs shorter, often near 14. Academic writing runs longer and gets away with it because readers expect the density.</p>
+    <p>The average alone can mislead, though. A document of identical 18 word sentences hits the target and still reads like a machine wrote it. Variation is what makes prose feel human, which is why the chart matters more than the number.</p>
+
+    <h2>Spotting the problem sentences</h2>
+    <p>Orange bars mark sentences of 25 words or more. Hover any bar to see its exact length. When you find one, look for the conjunction near its middle — "and", "but", "which" — and consider a full stop there instead.</p>
+
+    <h2>Common questions</h2>
+    <h3>How is a sentence detected?</h3>
+    <p>By its ending punctuation: a period, question mark, or exclamation point. Abbreviations and decimals can occasionally create a false split, so the count is close rather than exact.</p>
+    <h3>What is a good average sentence length?</h3>
+    <p>Between 15 and 20 words suits most general audiences. What matters more is the mix, so let some sentences run short and others long.</p>
+    <h2>Other tools here</h2>
+    <div class="related">
+    <a href="./">Word counter</a>
+    <a href="./character-counter.html">Character counter</a>
+    <a href="./reading-time-calculator.html">Reading time</a>
+    </div>
+  </section>
+
+  <footer>Built as a set of static files. No tracking, no accounts.</footer>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

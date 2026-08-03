@@ -4,15 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Word Counter — Count words, characters and reading time</title>
-<meta name="description" content="Free word counter. Paste your text to get live word, character, sentence and paragraph counts, reading time, keyword density and a sentence rhythm chart. Nothing leaves your browser.">
+<meta name="description" content="Free word counter. Paste your text for live word, character, sentence and paragraph counts, reading time, keyword density and a sentence rhythm chart. Nothing leaves your browser.">
 <link rel="canonical" href="https://ismail12900.github.io/word-counter/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ismail12900.github.io/word-counter/">
 <meta property="og:title" content="Word Counter — Count words, characters and reading time">
-<meta property="og:description" content="Live word, character and sentence counts, reading time, keyword density and a sentence rhythm chart. Works offline.">
+<meta property="og:description" content="Free word counter. Paste your text for live word, character, sentence and paragraph counts, reading time, keyword density and a sentence rhythm chart. Nothing leaves your browser.">
 <meta property="og:image" content="https://ismail12900.github.io/word-counter/icon-512.png">
 <meta name="twitter:card" content="summary">
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="./favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Word Counter">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
 
 <script type="application/ld+json">
 {
@@ -25,8 +39,12 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "description": "Free word counter with live character, sentence and paragraph counts, reading time, keyword density and a sentence rhythm chart. Runs entirely in the browser.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      "description": "Free word counter. Paste your text for live word, character, sentence and paragraph counts, reading time, keyword density and a sentence rhythm chart. Nothing leaves your browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
       "@type": "FAQPage",
@@ -60,207 +78,17 @@
   ]
 }
 </script>
-
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#5B3DF5">
-<link rel="icon" href="./favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Word Counter">
-<meta name="mobile-web-app-capable" content="yes">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#F0EFF4;
-  --card:#FFFFFF;
-  --ink:#191627;
-  --muted:#6E6980;
-  --rule:#D8D5E2;
-  --accent:#5B3DF5;
-  --accent-soft:#E7E2FF;
-  --flag:#0F9C8C;
-  --warn:#C2410C;
-  --radius:14px;
-}
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"Source Serif 4",Georgia,serif;
-  font-size:17px;
-  line-height:1.6;
-}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-
-/* ---------- header ---------- */
-.masthead{padding:44px 0 26px}
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent);margin:0 0 12px
-}
-h1{
-  font-family:"Bricolage Grotesque",system-ui,sans-serif;
-  font-weight:800;
-  font-size:clamp(34px,6vw,58px);
-  line-height:1.02;
-  letter-spacing:-.02em;
-  margin:0 0 14px;
-}
-h1 em{font-style:normal;color:var(--accent)}
-.lede{margin:0;max-width:56ch;color:var(--muted);font-size:18px}
-
-/* ---------- layout ---------- */
-.studio{
-  display:grid;
-  grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);
-  gap:22px;
-  align-items:start;
-  padding-bottom:56px;
-}
-@media (max-width:880px){.studio{grid-template-columns:1fr}}
-
-/* ---------- editor ---------- */
-.editor{
-  background:var(--card);
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  overflow:hidden;
-}
-.editor-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 16px;border-bottom:1px solid var(--rule);
-}
-.editor-title{
-  font-family:"IBM Plex Mono",monospace;font-size:12px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-}
-.tools{display:flex;gap:8px}
-button{
-  font-family:"IBM Plex Mono",monospace;font-size:12px;
-  letter-spacing:.06em;text-transform:uppercase;
-  padding:7px 13px;border-radius:999px;
-  border:1px solid var(--rule);background:transparent;color:var(--ink);
-  cursor:pointer;transition:background .15s ease,border-color .15s ease;
-}
-button:hover{background:var(--accent-soft);border-color:var(--accent)}
-button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-textarea{
-  display:block;width:100%;min-height:400px;resize:vertical;
-  border:0;padding:26px 24px;background:transparent;color:var(--ink);
-  font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.75;
-}
-textarea::placeholder{color:#A8A3B8}
-
-/* ---------- stats rail ---------- */
-.rail{display:grid;gap:14px}
-.panel{
-  background:var(--card);
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:18px;
-}
-.panel h2{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 14px;font-weight:600;
-}
-.headline{
-  font-family:"Bricolage Grotesque",sans-serif;
-  font-weight:800;font-size:52px;line-height:1;letter-spacing:-.03em;
-  margin:0;
-}
-.headline-label{
-  font-family:"IBM Plex Mono",monospace;font-size:12px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0;
-}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
-  border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:18px}
-.cell{background:var(--card);padding:12px 13px}
-.cell b{
-  display:block;font-family:"IBM Plex Mono",monospace;
-  font-weight:600;font-size:20px;letter-spacing:-.01em;
-}
-.cell span{
-  display:block;font-family:"IBM Plex Mono",monospace;
-  font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px;
-}
-.times{display:flex;gap:22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
-.times div b{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600}
-.times div span{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-
-/* ---------- signature: rhythm strip ---------- */
-.rhythm{
-  display:flex;align-items:flex-end;gap:3px;
-  height:88px;padding:10px;border-radius:10px;
-  background:linear-gradient(180deg,#FBFAFF,#F3F1FB);
-  border:1px solid var(--rule);overflow-x:auto;
-}
-.bar{
-  flex:0 0 9px;min-height:4px;border-radius:3px 3px 1px 1px;
-  background:var(--accent);opacity:.82;
-  transition:height .18s ease;
-}
-.bar.long{background:var(--warn)}
-.bar.short{background:var(--flag)}
-.legend{
-  display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;
-  font-family:"IBM Plex Mono",monospace;font-size:10.5px;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
-}
-.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:1px}
-.dot.a{background:var(--flag)}.dot.b{background:var(--accent)}.dot.c{background:var(--warn)}
-.note{margin:12px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
-
-/* ---------- keywords ---------- */
-.kw{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.kw li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
-  font-family:"IBM Plex Mono",monospace;font-size:13px}
-.kw .track{grid-column:1/-1;height:5px;border-radius:3px;background:#EDEAF7;overflow:hidden}
-.kw .fill{display:block;height:100%;background:var(--accent);border-radius:3px}
-.kw .pct{color:var(--muted);font-size:12px}
-.empty{color:var(--muted);font-size:14px;margin:0}
-
-/* ---------- prose / SEO ---------- */
-.prose{border-top:1px solid var(--rule);padding:46px 0 70px}
-.prose h2{
-  font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
-  font-size:26px;letter-spacing:-.01em;margin:36px 0 10px;
-}
-.prose h2:first-of-type{margin-top:0}
-.prose h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:18px;margin:24px 0 6px}
-.prose p{max-width:68ch;margin:0 0 14px;color:#3A3550}
-footer{border-top:1px solid var(--rule);padding:22px 0 40px;
-  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-
-/* ---------- install prompt ---------- */
-.install{
-  display:none;align-items:center;gap:14px;flex-wrap:wrap;
-  margin:0 0 26px;padding:14px 16px;
-  background:var(--accent-soft);border:1px solid #C9BEFF;border-radius:var(--radius);
-}
-.install.show{display:flex}
-.install p{margin:0;flex:1 1 220px;font-size:15px}
-.install strong{font-family:"Bricolage Grotesque",sans-serif;font-weight:700}
-.install button{background:var(--accent);color:#fff;border-color:var(--accent)}
-.install button:hover{background:#4A2FD6;border-color:#4A2FD6}
-.install .ghost{background:transparent;color:var(--muted);border-color:transparent}
-.install .ghost:hover{background:transparent;color:var(--ink)}
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
 </head>
 <body>
 
 <div class="wrap">
+  <nav class="sitenav" aria-label="Tools">
+    <a href="./" aria-current="page">Word counter</a>
+    <a href="./character-counter.html">Character counter</a>
+    <a href="./reading-time-calculator.html">Reading time</a>
+    <a href="./sentence-counter.html">Sentence counter</a>
+  </nav>
+
   <header class="masthead">
     <p class="eyebrow">Runs in your browser · nothing is uploaded</p>
     <h1>Count every word.<br>Then <em>see how it reads.</em></h1>
@@ -340,183 +168,17 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;
     <p>A sentence ends at a period, question mark, or exclamation point. Abbreviations like "e.g." can occasionally split a sentence in two, so treat the count as close rather than exact.</p>
     <h3>Does it work for other languages?</h3>
     <p>Counts work for any language that separates words with spaces. Reading speeds and the filler word list are tuned for English.</p>
+    <h2>Other tools here</h2>
+    <div class="related">
+    <a href="./character-counter.html">Character counter</a>
+    <a href="./reading-time-calculator.html">Reading time</a>
+    <a href="./sentence-counter.html">Sentence counter</a>
+    </div>
   </section>
 
-  <footer>Built as a single HTML file. No tracking, no accounts.</footer>
+  <footer>Built as a set of static files. No tracking, no accounts.</footer>
 </div>
 
-<script>
-(function () {
-  var input = document.getElementById('input');
-  var STOP = new Set(('a,an,and,are,as,at,be,been,but,by,can,could,did,do,does,for,from,had,has,have,he,her,here,hers,him,his,how,i,if,in,into,is,it,its,me,my,no,not,of,on,or,our,out,she,so,some,such,than,that,the,their,them,then,there,these,they,this,those,to,too,up,us,was,we,were,what,when,where,which,while,who,why,will,with,would,you,your').split(','));
-
-  function fmt(n) { return n.toLocaleString('en-US'); }
-
-  function minutes(words, wpm) {
-    if (!words) return '0 min';
-    var total = words / wpm;
-    if (total < 1) return Math.max(1, Math.round(total * 60)) + ' sec';
-    return Math.round(total) + ' min';
-  }
-
-  function analyze() {
-    var text = input.value;
-    var trimmed = text.trim();
-
-    var words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
-    var sentences = trimmed
-      ? trimmed.split(/[.!?…]+/).map(function (s) { return s.trim(); }).filter(Boolean)
-      : [];
-    var paragraphs = trimmed ? trimmed.split(/\n+/).filter(function (p) { return p.trim(); }) : [];
-
-    document.getElementById('words').textContent = fmt(words.length);
-    document.getElementById('chars').textContent = fmt(text.length);
-    document.getElementById('charsNs').textContent = fmt(text.replace(/\s/g, '').length);
-    document.getElementById('sentences').textContent = fmt(sentences.length);
-    document.getElementById('paragraphs').textContent = fmt(paragraphs.length);
-    document.getElementById('read').textContent = minutes(words.length, 238);
-    document.getElementById('speak').textContent = minutes(words.length, 140);
-
-    drawRhythm(sentences);
-    drawKeywords(words);
-  }
-
-  function drawRhythm(sentences) {
-    var box = document.getElementById('rhythm');
-    var note = document.getElementById('rhythmNote');
-    box.innerHTML = '';
-
-    if (!sentences.length) {
-      note.textContent = 'Each bar is one sentence. Even bars mean a flat rhythm — mix short and long ones.';
-      return;
-    }
-
-    var lengths = sentences.map(function (s) {
-      return s.split(/\s+/).filter(Boolean).length;
-    });
-    var max = Math.max.apply(null, lengths);
-    var avg = lengths.reduce(function (a, b) { return a + b; }, 0) / lengths.length;
-
-    lengths.forEach(function (len, i) {
-      var bar = document.createElement('div');
-      bar.className = 'bar' + (len >= 25 ? ' long' : len < 10 ? ' short' : '');
-      bar.style.height = Math.max(4, Math.round((len / max) * 68)) + 'px';
-      bar.title = 'Sentence ' + (i + 1) + ': ' + len + ' words';
-      box.appendChild(bar);
-    });
-
-    var longOnes = lengths.filter(function (l) { return l >= 25; }).length;
-    note.textContent = 'Average ' + avg.toFixed(1) + ' words per sentence, longest ' + max + '. ' +
-      (longOnes ? longOnes + ' sentence' + (longOnes > 1 ? 's run' : ' runs') + ' past 25 words.'
-                : 'No sentence runs past 25 words.');
-  }
-
-  function drawKeywords(words) {
-    var list = document.getElementById('keywords');
-    var empty = document.getElementById('kwEmpty');
-    list.innerHTML = '';
-
-    var counts = {};
-    var total = 0;
-    words.forEach(function (raw) {
-      var w = raw.toLowerCase().replace(/[^a-z0-9'-]/g, '');
-      if (w.length < 3 || STOP.has(w)) return;
-      counts[w] = (counts[w] || 0) + 1;
-      total++;
-    });
-
-    var top = Object.keys(counts)
-      .sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); })
-      .slice(0, 5);
-
-    if (!top.length) { empty.hidden = false; return; }
-    empty.hidden = true;
-
-    var best = counts[top[0]];
-    top.forEach(function (word) {
-      var li = document.createElement('li');
-      var pct = ((counts[word] / total) * 100).toFixed(1);
-      li.innerHTML =
-        '<span>' + word + '</span>' +
-        '<span class="pct">' + counts[word] + ' · ' + pct + '%</span>' +
-        '<span class="track"><i class="fill" style="width:' + ((counts[word] / best) * 100) + '%"></i></span>';
-      list.appendChild(li);
-    });
-  }
-
-  input.addEventListener('input', analyze);
-
-  document.getElementById('clear').addEventListener('click', function () {
-    input.value = '';
-    analyze();
-    input.focus();
-  });
-
-  document.getElementById('copy').addEventListener('click', function () {
-    var btn = this;
-    if (!input.value) return;
-    navigator.clipboard.writeText(input.value).then(function () {
-      btn.textContent = 'Copied';
-      setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
-    });
-  });
-
-  document.getElementById('paste').addEventListener('click', function () {
-    var btn = this;
-    if (!navigator.clipboard || !navigator.clipboard.readText) {
-      btn.textContent = 'Use Ctrl+V';
-      setTimeout(function () { btn.textContent = 'Paste'; }, 1600);
-      return;
-    }
-    navigator.clipboard.readText().then(function (t) {
-      input.value += t;
-      analyze();
-      input.focus();
-    }).catch(function () {
-      btn.textContent = 'Use Ctrl+V';
-      setTimeout(function () { btn.textContent = 'Paste'; }, 1600);
-    });
-  });
-
-  analyze();
-})();
-
-/* ---------- PWA: offline + install ---------- */
-(function () {
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () { /* offline mode unavailable */ });
-    });
-  }
-
-  var bar = document.getElementById('installBar');
-  var btn = document.getElementById('installBtn');
-  var dismiss = document.getElementById('installDismiss');
-  var deferred = null;
-
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferred = e;
-    bar.classList.add('show');
-  });
-
-  btn.addEventListener('click', function () {
-    if (!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function () {
-      deferred = null;
-      bar.classList.remove('show');
-    });
-  });
-
-  dismiss.addEventListener('click', function () {
-    bar.classList.remove('show');
-  });
-
-  window.addEventListener('appinstalled', function () {
-    bar.classList.remove('show');
-  });
-})();
-</script>
+<script src="./app.js"></script>
 </body>
 </html>

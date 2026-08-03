@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Counter — Count characters with and without spaces</title>
+<meta name="description" content="Free character counter with a live count with and without spaces. Check meta descriptions, tweets, bios and SMS limits as you type. Runs entirely in your browser.">
+<link rel="canonical" href="https://ismail12900.github.io/word-counter/character-counter.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ismail12900.github.io/word-counter/character-counter.html">
+<meta property="og:title" content="Character Counter — Count characters with and without spaces">
+<meta property="og:description" content="Free character counter with a live count with and without spaces. Check meta descriptions, tweets, bios and SMS limits as you type. Runs entirely in your browser.">
+<meta property="og:image" content="https://ismail12900.github.io/word-counter/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="./favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Word Counter">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Character Counter",
+      "url": "https://ismail12900.github.io/word-counter/character-counter.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free character counter with a live count with and without spaces. Check meta descriptions, tweets, bios and SMS limits as you type. Runs entirely in your browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do spaces count as characters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On almost every platform, yes. Twitter, SMS, meta descriptions and form fields all count spaces. Some university word-count rules exclude them, which is what the second number is for."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should a meta description be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google truncates most meta descriptions around 155 to 160 characters. Search engines measure pixel width rather than raw characters, so wide capitals get cut earlier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do emoji count as one character?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. Many emoji are built from several code points, so a single visible emoji can consume two or more characters of a limit."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="sitenav" aria-label="Tools">
+    <a href="./">Word counter</a>
+    <a href="./character-counter.html" aria-current="page">Character counter</a>
+    <a href="./reading-time-calculator.html">Reading time</a>
+    <a href="./sentence-counter.html">Sentence counter</a>
+  </nav>
+
+  <header class="masthead">
+    <p class="eyebrow">Character limits, checked as you type</p>
+    <h1>Every character,<br><em>counted twice.</em></h1>
+    <p class="lede">With spaces and without, side by side. Useful when a field counts one way and the platform counts the other.</p>
+  </header>
+
+  <div class="install" id="installBar">
+    <p><strong>Install this tool</strong> — keep it on your home screen and use it without a connection.</p>
+    <button type="button" id="installBtn">Install</button>
+    <button type="button" class="ghost" id="installDismiss">Not now</button>
+  </div>
+
+  <main class="studio">
+    <section class="editor">
+      <div class="editor-bar">
+        <span class="editor-title">Your text</span>
+        <div class="tools">
+          <button type="button" id="paste">Paste</button>
+          <button type="button" id="copy">Copy</button>
+          <button type="button" id="clear">Clear</button>
+        </div>
+      </div>
+      <textarea id="input" placeholder="Start typing or paste your text here…" aria-label="Text to analyze" spellcheck="true"></textarea>
+    </section>
+
+    <aside class="rail">
+      <div class="panel">
+        <h2>Count</h2>
+        <p class="headline" id="chars">0</p>
+        <p class="headline-label">Characters</p>
+
+        <div class="grid">
+          <div class="cell"><b id="charsNs">0</b><span>No spaces</span></div>
+          <div class="cell"><b id="words">0</b><span>Words</span></div>
+          <div class="cell"><b id="sentences">0</b><span>Sentences</span></div>
+          <div class="cell"><b id="paragraphs">0</b><span>Paragraphs</span></div>
+        </div>
+
+        <div class="times">
+          <div><b id="read">0 min</b><span>Reading</span></div>
+          <div><b id="speak">0 min</b><span>Speaking</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Sentence rhythm</h2>
+        <div class="rhythm" id="rhythm" role="img" aria-label="Chart of sentence lengths"></div>
+        <div class="legend">
+          <span><i class="dot a"></i>Under 10 words</span>
+          <span><i class="dot b"></i>10–24</span>
+          <span><i class="dot c"></i>25+</span>
+        </div>
+        <p class="note" id="rhythmNote">Each bar is one sentence. Even bars mean a flat rhythm — mix short and long ones.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Top keywords</h2>
+        <ul class="kw" id="keywords"></ul>
+        <p class="empty" id="kwEmpty">Add some text to see which words you lean on.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="prose">
+    <h2>Why two character counts</h2>
+    <p>Most platforms count spaces. A few academic and print systems do not, which is why an abstract that fits one form gets rejected by another. Both numbers sit at the top of the panel so you never have to guess which rule applies.</p>
+
+    <h2>Limits worth remembering</h2>
+    <p>A meta description gets cut around 155 to 160 characters in Google results. A page title has roughly 60. An SMS holds 160 before it splits into two messages, and that drops to 70 if you use emoji or accented letters. LinkedIn headlines allow 220.</p>
+    <p>Those numbers are guides, not guarantees. Search engines measure pixel width rather than raw characters, so a title in wide capitals gets truncated earlier than a lowercase one of the same length.</p>
+
+    <h2>Common questions</h2>
+    <h3>Do spaces count as characters?</h3>
+    <p>On almost every platform, yes. Twitter, SMS, meta descriptions and form fields all count spaces. Some university word-count rules exclude them, which is what the second number is for.</p>
+    <h3>Do emoji count as one character?</h3>
+    <p>Not always. Many emoji are built from several code points, so a single visible emoji can consume two or more characters of a limit. Treat emoji-heavy text as longer than it looks.</p>
+    <h2>Other tools here</h2>
+    <div class="related">
+    <a href="./">Word counter</a>
+    <a href="./reading-time-calculator.html">Reading time</a>
+    <a href="./sentence-counter.html">Sentence counter</a>
+    </div>
+  </section>
+
+  <footer>Built as a set of static files. No tracking, no accounts.</footer>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
